@@ -1,0 +1,5 @@
+print("=== Study and Task Organizer ===")
+print("1. Add a task")
+print("2. View tasks")
+print("3. Mark a task as complete")
+print("4. Exit")
