@@ -1,0 +1,14 @@
+[
+  {
+    "name": "run",
+    "completed": false
+  },
+  {
+    "name": "eat",
+    "completed": true
+  },
+  {
+    "name": "gym",
+    "completed": false
+  }
+]
