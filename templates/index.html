@@ -12,11 +12,29 @@
         <p>Plan your study tasks and stay on track.</p>
 
         <h2>Add a task</h2>
-        <input type="text" placeholder="For example: Finish math homework">
-        <button type="button">Add task</button>
+        <form action="{{ url_for('add_task') }}" method="post">
+            <input
+                type="text"
+                name="task_name"
+                placeholder="For example: Finish math homework"
+                required
+            >
+            <button type="submit">Add task</button>
+        </form>
 
         <h2>Your tasks</h2>
-        <p>Your tasks will appear here.</p>
+        {% if tasks %}
+            <ul>
+                {% for task in tasks %}
+                    <li>
+                        {{ task["name"] }} -
+                        {% if task["completed"] %}Complete{% else %}Pending{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No tasks yet. Add one above!</p>
+        {% endif %}
     </main>
 </body>
 </html>
