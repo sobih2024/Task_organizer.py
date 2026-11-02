@@ -66,7 +66,27 @@ def update_status(task_index):
         save_tasks(tasks)
 
     return redirect(url_for("home"))
+@app.route("/edit/<int:task_index>", methods=["POST"])
+def edit_task(task_index):
+    tasks = load_tasks()
+    new_name = request.form.get("task_name", "").strip()
 
+    if 0 <= task_index < len(tasks) and new_name:
+        tasks[task_index]["name"] = new_name
+        save_tasks(tasks)
+
+    return redirect(url_for("home"))
+
+
+@app.route("/delete/<int:task_index>", methods=["POST"])
+def delete_task(task_index):
+    tasks = load_tasks()
+
+    if 0 <= task_index < len(tasks):
+        tasks.pop(task_index)
+        save_tasks(tasks)
+
+    return redirect(url_for("home"))
 
 if __name__ == "__main__":
     app.run(debug=True)
