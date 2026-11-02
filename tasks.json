@@ -1,7 +1,7 @@
 [
   {
     "name": "run",
-    "completed": false
+    "completed": true
   },
   {
     "name": "eat",
@@ -9,18 +9,30 @@
   },
   {
     "name": "gym",
-    "completed": false
+    "completed": true
   },
   {
     "name": "run",
-    "completed": false
+    "completed": true
   },
   {
     "name": "hello",
-    "completed": false
+    "completed": true
   },
   {
     "name": "3",
+    "completed": true
+  },
+  {
+    "name": "run morning",
+    "completed": true
+  },
+  {
+    "name": "run morning complete",
+    "completed": true
+  },
+  {
+    "name": "hel",
     "completed": false
   }
 ]

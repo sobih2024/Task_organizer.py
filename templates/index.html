@@ -23,18 +23,24 @@
         </form>
 
         <h2>Your tasks</h2>
-        {% if tasks %}
-            <ul>
-                {% for task in tasks %}
-                    <li>
-                        {{ task["name"] }} -
-                        {% if task["completed"] %}Complete{% else %}Pending{% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>No tasks yet. Add one above!</p>
-        {% endif %}
+{% if tasks %}
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {{ task["name"] }} -
+                {% if task["completed"] %}Complete{% else %}Pending{% endif %}
+
+                {% if not task["completed"] %}
+                    <form action="{{ url_for('complete_task', task_index=loop.index0) }}" method="post">
+                        <button type="submit">Mark complete</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No tasks yet. Add one above!</p>
+{% endif %}
     </main>
 </body>
 </html>
