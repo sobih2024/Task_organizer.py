@@ -7,40 +7,78 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <main>
-        <h1>Study Task Organizer</h1>
-        <p>Plan your study tasks and stay on track.</p>
+    <main class="dashboard">
+        <header class="page-header">
+            <p class="eyebrow">STUDY DASHBOARD</p>
+            <h1>Study Task Organizer</h1>
+            <p>Plan your study tasks and keep moving forward.</p>
+        </header>
 
-        <h2>Add a task</h2>
-        <form action="{{ url_for('add_task') }}" method="post">
-            <input
-                type="text"
-                name="task_name"
-                placeholder="For example: Finish math homework"
-                required
-            >
-            <button type="submit">Add task</button>
-        </form>
+        <section class="summary-grid">
+            <div class="summary-card">
+                <span>Total tasks</span>
+                <strong>{{ counts.total }}</strong>
+            </div>
+            <div class="summary-card not-started-card">
+                <span>Not started</span>
+                <strong>{{ counts.not_started }}</strong>
+            </div>
+            <div class="summary-card in-progress-card">
+                <span>In progress</span>
+                <strong>{{ counts.in_progress }}</strong>
+            </div>
+            <div class="summary-card complete-card">
+                <span>Complete</span>
+                <strong>{{ counts.complete }}</strong>
+            </div>
+        </section>
 
-        <h2>Your tasks</h2>
-{% if tasks %}
-    <ul>
-        {% for task in tasks %}
-            <li>
-                {{ task["name"] }} -
-                {% if task["completed"] %}Complete{% else %}Pending{% endif %}
+        <section class="panel">
+            <h2>Add a task</h2>
+            <form class="add-form" action="{{ url_for('add_task') }}" method="post">
+                <input
+                    type="text"
+                    name="task_name"
+                    placeholder="For example: Finish math homework"
+                    required
+                >
+                <button type="submit">Add task</button>
+            </form>
+        </section>
 
-                {% if not task["completed"] %}
-                    <form action="{{ url_for('complete_task', task_index=loop.index0) }}" method="post">
-                        <button type="submit">Mark complete</button>
-                    </form>
-                {% endif %}
-            </li>
-        {% endfor %}
-    </ul>
-{% else %}
-    <p>No tasks yet. Add one above!</p>
-{% endif %}
+        <section class="panel">
+            <h2>Your task list</h2>
+
+            {% if tasks %}
+                <ol class="task-list">
+                    {% for task in tasks %}
+                        <li class="task-row">
+                            <div class="task-info">
+                                <span class="task-name">{{ task["name"] }}</span>
+                                <span class="status-badge status-{{ task['status']|lower|replace(' ', '-') }}">
+                                    {{ task["status"] }}
+                                </span>
+                            </div>
+
+                            <form
+                                class="status-form"
+                                action="{{ url_for('update_status', task_index=loop.index0) }}"
+                                method="post"
+                            >
+                                <select name="status">
+                                    <option value="Not Started" {% if task["status"] == "Not Started" %}selected{% endif %}>Not Started</option>
+                                    <option value="In Progress" {% if task["status"] == "In Progress" %}selected{% endif %}>In Progress</option>
+                                    <option value="Complete" {% if task["status"] == "Complete" %}selected{% endif %}>Complete</option>
+                                </select>
+                                <button type="submit">Update</button>
+                            </form>
+                        </li>
+                    {% endfor %}
+                </ol>
+            {% else %}
+                <p class="empty-message">No tasks yet. Add your first task above.</p>
+            {% endif %}
+        </section>
     </main>
 </body>
 </html>
