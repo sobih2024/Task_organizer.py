@@ -1,34 +1,6 @@
 [
   {
-    "name": "run",
-    "status": "Complete"
-  },
-  {
-    "name": "hello",
-    "status": "Complete"
-  },
-  {
-    "name": "3",
-    "status": "Complete"
-  },
-  {
-    "name": "run morning",
-    "status": "Complete"
-  },
-  {
-    "name": "run morning complete",
-    "status": "Complete"
-  },
-  {
-    "name": "hel",
-    "status": "Not Started"
-  },
-  {
     "name": "Gym",
     "status": "Not Started"
-  },
-  {
-    "name": "777project",
-    "status": "In Progress"
   }
 ]
