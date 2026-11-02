@@ -47,37 +47,57 @@
         </section>
 
         <section class="panel">
-            <h2>Your task list</h2>
+            <h2>Your task list</h2>{% if tasks %}
+    <ol class="task-list">
+        {% for task in tasks %}
+            <li class="task-row">
+                <div class="task-info">
+                    <span class="task-name">{{ task["name"] }}</span>
+                    <span class="status-badge status-{{ task['status']|lower|replace(' ', '-') }}">
+                        {{ task["status"] }}
+                    </span>
+                </div>
 
-            {% if tasks %}
-                <ol class="task-list">
-                    {% for task in tasks %}
-                        <li class="task-row">
-                            <div class="task-info">
-                                <span class="task-name">{{ task["name"] }}</span>
-                                <span class="status-badge status-{{ task['status']|lower|replace(' ', '-') }}">
-                                    {{ task["status"] }}
-                                </span>
-                            </div>
+                <form
+                    class="status-form"
+                    action="{{ url_for('update_status', task_index=loop.index0) }}"
+                    method="post"
+                >
+                    <select name="status">
+                        <option value="Not Started" {% if task["status"] == "Not Started" %}selected{% endif %}>Not Started</option>
+                        <option value="In Progress" {% if task["status"] == "In Progress" %}selected{% endif %}>In Progress</option>
+                        <option value="Complete" {% if task["status"] == "Complete" %}selected{% endif %}>Complete</option>
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
 
-                            <form
-                                class="status-form"
-                                action="{{ url_for('update_status', task_index=loop.index0) }}"
-                                method="post"
-                            >
-                                <select name="status">
-                                    <option value="Not Started" {% if task["status"] == "Not Started" %}selected{% endif %}>Not Started</option>
-                                    <option value="In Progress" {% if task["status"] == "In Progress" %}selected{% endif %}>In Progress</option>
-                                    <option value="Complete" {% if task["status"] == "Complete" %}selected{% endif %}>Complete</option>
-                                </select>
-                                <button type="submit">Update</button>
-                            </form>
-                        </li>
-                    {% endfor %}
-                </ol>
-            {% else %}
-                <p class="empty-message">No tasks yet. Add your first task above.</p>
-            {% endif %}
+                <div class="task-actions">
+                    <details>
+                        <summary>Edit task</summary>
+                        <form
+                            class="edit-form"
+                            action="{{ url_for('edit_task', task_index=loop.index0) }}"
+                            method="post"
+                        >
+                            <input type="text" name="task_name" value="{{ task['name'] }}" required>
+                            <button type="submit">Save</button>
+                        </form>
+                    </details>
+
+                    <form
+                        action="{{ url_for('delete_task', task_index=loop.index0) }}"
+                        method="post"
+                        onsubmit="return confirm('Delete this task?');"
+                    >
+                        <button class="delete-button" type="submit">Delete</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+    </ol>
+{% else %}
+    <p class="empty-message">No tasks yet. Add your first task above.</p>
+{% endif %}
         </section>
     </main>
 </body>
