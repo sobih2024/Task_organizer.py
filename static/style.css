@@ -323,4 +323,79 @@ button:hover {
         transition: none;
     }
 }
+/* One smooth background color cycle per minute */
+body {
+    background: linear-gradient(120deg, #bfdbfe, #ddd6fe, #a7f3d0, #fed7aa);
+    background-size: 300% 300%;
+    animation: backgroundCycle 60s ease-in-out infinite;
+}
+
+@keyframes backgroundCycle {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 100% 50%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+}
+
+/* Keep the Edit and Delete controls together */
+.task-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.task-actions details {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.task-actions summary {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #e0e7ff;
+    color: #3730a3;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+.task-actions summary::-webkit-details-marker {
+    display: none;
+}
+
+.task-actions > form {
+    margin: 0;
+}
+
+.edit-form {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 10;
+    width: min(360px, 75vw);
+    padding: 12px;
+    border: 1px solid #dbe2ee;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+}
+
+.delete-button {
+    background: #dc2626;
+}
+
+.delete-button:hover {
+    background: #b91c1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .task-list li {
+        animation: none;
+        transition: none;
+    }
+}
 }

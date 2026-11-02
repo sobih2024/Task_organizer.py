@@ -1,13 +1,5 @@
 [
   {
-    "name": "run",
-    "status": "Complete"
-  },
-  {
-    "name": "eat",
-    "status": "Complete"
-  },
-  {
     "name": "gym",
     "status": "Complete"
   },
