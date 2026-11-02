@@ -1,38 +1,46 @@
 [
   {
     "name": "run",
-    "completed": true
+    "status": "Complete"
   },
   {
     "name": "eat",
-    "completed": true
+    "status": "Complete"
   },
   {
     "name": "gym",
-    "completed": true
+    "status": "Complete"
   },
   {
     "name": "run",
-    "completed": true
+    "status": "Complete"
   },
   {
     "name": "hello",
-    "completed": true
+    "status": "Complete"
   },
   {
     "name": "3",
-    "completed": true
+    "status": "Complete"
   },
   {
     "name": "run morning",
-    "completed": true
+    "status": "Complete"
   },
   {
     "name": "run morning complete",
-    "completed": true
+    "status": "Complete"
   },
   {
     "name": "hel",
-    "completed": false
+    "status": "Not Started"
+  },
+  {
+    "name": "Gym",
+    "status": "Not Started"
+  },
+  {
+    "name": "777project",
+    "status": "In Progress"
   }
 ]
