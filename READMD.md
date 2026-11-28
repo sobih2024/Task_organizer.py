@@ -1,16 +1,22 @@
-# Study and Task Organizer
+# Study Task Organizer
 
-A simple Python command-line app for managing study tasks.
+A study task website built with Python and Flask, with HTML and CSS.
 
 ## Features
 
-- Add tasks
-- View tasks and their status
-- Mark tasks as complete
-- Save tasks so they remain after closing the app
+- Add, edit, and delete tasks
+- Set each task to Not Started, In Progress, or Complete
+- View task totals by status
+- Keep a separate task list in each browser
 
-## How to run
+## Run it on your computer
 
-Open a terminal in the project folder and run:
+1. Install the packages:
 
-    python task_organizer.py
+   `python -m pip install -r requirements.txt`
+
+2. Start the app:
+
+   `python app.py`
+
+3. Open `http://127.0.0.1:5000` in your browser.
