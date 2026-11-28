@@ -1,32 +1,44 @@
 import json
+import os
+from datetime import timedelta
 from pathlib import Path
-from flask import Flask, render_template, request, redirect, url_for
+
+from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "local-development-key")
+app.permanent_session_lifetime = timedelta(days=30)
+
 tasks_file = Path("tasks.json")
 
 
+@app.before_request
+def keep_session():
+    session.permanent = True
+
+
 def load_tasks():
-    if tasks_file.exists():
-        with tasks_file.open("r", encoding="utf-8") as file:
-            tasks = json.load(file)
-    else:
-        tasks = []
+    if "tasks" not in session:
+        if tasks_file.exists():
+            with tasks_file.open("r", encoding="utf-8") as file:
+                session["tasks"] = json.load(file)
+        else:
+            session["tasks"] = []
+
+    tasks = session["tasks"]
 
     for task in tasks:
         if "status" not in task:
-            if task.get("completed", False):
-                task["status"] = "Complete"
-            else:
-                task["status"] = "Not Started"
+            task["status"] = (
+                "Complete" if task.get("completed", False) else "Not Started"
+            )
         task.pop("completed", None)
 
     return tasks
 
 
 def save_tasks(tasks):
-    with tasks_file.open("w", encoding="utf-8") as file:
-        json.dump(tasks, file, indent=2)
+    session["tasks"] = tasks
 
 
 @app.route("/")
@@ -66,6 +78,8 @@ def update_status(task_index):
         save_tasks(tasks)
 
     return redirect(url_for("home"))
+
+
 @app.route("/edit/<int:task_index>", methods=["POST"])
 def edit_task(task_index):
     tasks = load_tasks()
@@ -87,6 +101,7 @@ def delete_task(task_index):
         save_tasks(tasks)
 
     return redirect(url_for("home"))
+
 
 if __name__ == "__main__":
     app.run(debug=True)
