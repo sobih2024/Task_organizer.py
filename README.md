@@ -20,3 +20,6 @@ A study task website built with Python and Flask, with HTML and CSS.
    `python app.py`
 
 3. Open `http://127.0.0.1:5000` in your browser.
+
+   ## Live website
+   [Open the Study Task Orginizer](https://task-organizer-py.onrender.com/)
